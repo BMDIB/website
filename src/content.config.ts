@@ -85,13 +85,4 @@ export const announcements = [
         linkText: "Contact emily@bmdib.org →",
         linkUrl: "mailto:emily@bmdib.org",
     },
-    {
-        enabled: true,
-        background: "champagne",
-        title: "🏆 2027 ANCCS Competition Registration Is Open!",
-        message:
-            "Registration is now open for the 2027 ANCCS competition.",
-        linkText: "Register Now →",
-        linkUrl: "https://my.cheddarup.com/c/anccs-competition-registration-copy-21379/items",
-    },
 ];
