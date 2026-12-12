@@ -8,9 +8,13 @@ const events = defineCollection({
 	}),
 	schema: z.object({
 		title: z.string(),
-		date: z.string(),
+		dates: z.array(z.string()).min(1),
 		time: z.string().optional(),
 		location: z.string().optional(),
+		poster: z.object({
+			src: z.string(),
+			alt: z.string(),
+		}).optional(),
 		images: z.array(
 			z.object({
 				src: z.string(),
@@ -80,6 +84,7 @@ export const announcements = [
         enabled: true,
         background: "sage",
         title: "🧧 Help Plan Our Lunar New Year Family Night on Feb 26!",
+        titleUrl: "/events",
         message:
             "We need parent volunteers to help coordinate performances, activities and food booths.",
         linkText: "Contact emily@bmdib.org →",
