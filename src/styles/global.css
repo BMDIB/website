@@ -433,15 +433,25 @@ h6 {
 /* Upcoming event cards: Mobile */
 @media (max-width: 575.98px) {
     .event-card:has(.event-card-poster) {
-        grid-template-columns: 50% 1fr;
+        grid-template-columns: 1fr;
+    }
+
+    .event-card:has(.event-card-poster) .event-card-poster {
+        width: 100%;
+    }
+
+    .event-card:has(.event-card-poster) .event-card-poster img {
+        width: 100%;
+        height: auto;
+        display: block;
     }
 
     .event-card:has(.event-card-poster) .event-card-content {
-        padding: 0.875rem;
+        padding: 1rem;
     }
 
     .event-card:has(.event-card-poster) .event-card-content h2 {
-        font-size: 1.1rem;
+        font-size: 1.25rem;
     }
 }
 
