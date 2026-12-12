@@ -1,6 +1,7 @@
 ---
 title: "Welcome Back Picnic"
-date: "2026-08-28"
+dates:
+  - "2026-08-28"
 location: "Ruskin Elementary School"
 images:
   - src: "/images/events/welcome-back-picnic-2026/photo-1.jpg"

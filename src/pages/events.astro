@@ -13,33 +13,30 @@ const events = await getCollection("events");
 // Using YYYY-MM-DD allows reliable string comparison with event dates.
 const today = getPacificToday();
 
+// - An event remains upcoming until all its dates have passed.
+// - An event with some dates in the past and some in the future stays in upcoming events.
+// - Upcoming events are sorted by their earliest date.
+// - Past events are sorted by their latest date.
+
 // Current and upcoming events are sorted from earliest to latest.
 // If multiple events occur on the same date, sort them by time.
 const upcomingEvents = events
-	.filter((event) => event.data.date >= today)
-	.sort((a, b) => {
-		const dateComparison = a.data.date.localeCompare(b.data.date);
-
-		if (dateComparison !== 0) {
-			return dateComparison;
-		}
-
-		return (a.data.time ?? "").localeCompare(b.data.time ?? "");
-	});
+    .filter((event) => event.data.dates.some((date) => date >= today))
+    .sort((a, b) => {
+        const dateA = [...a.data.dates].sort()[0];
+        const dateB = [...b.data.dates].sort()[0];
+        return dateA.localeCompare(dateB);
+    });
 
 // Past events are sorted from most recent to oldest.
 // If multiple events occurred on the same date, show the later one first.
 const pastEvents = events
-	.filter((event) => event.data.date < today)
-	.sort((a, b) => {
-		const dateComparison = b.data.date.localeCompare(a.data.date);
-
-		if (dateComparison !== 0) {
-			return dateComparison;
-		}
-
-		return b.data.time.localeCompare(a.data.time);
-	});
+    .filter((event) => event.data.dates.every((date) => date < today))
+    .sort((a, b) => {
+        const dateA = [...a.data.dates].sort().reverse()[0];
+        const dateB = [...b.data.dates].sort().reverse()[0];
+        return dateB.localeCompare(dateA);
+    });
 
 // Render the Markdown body for each event before generating the page markup.
 const renderedUpcomingEvents = await Promise.all(
@@ -78,12 +75,13 @@ const renderedPastEvents = await Promise.all(
 			<div class="row g-4">
 				{
 					renderedUpcomingEvents.map(({ event, Content }) => (
-						<div class="col-md-6 col-lg-4">
+						<div class="col-12">
 							<EventCard
 								title={event.data.title}
-								date={event.data.date}
+								dates={event.data.dates}
 								time={event.data.time}
 								location={event.data.location}
+								poster={event.data.poster}
 							>
 								<Content />
 							</EventCard>
@@ -108,7 +106,7 @@ const renderedPastEvents = await Promise.all(
 						<div class="col-md-6">
 							<EventCard
 								title={event.data.title}
-								date={event.data.date}
+								dates={event.data.dates}
 								time={event.data.time}
 								location={event.data.location}
 								images={event.data.images}
