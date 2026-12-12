@@ -1,6 +1,7 @@
 ---
 title: "🥮 That’s a Wrap on Mid-Autumn Magic"
-date: "2026-10-22"
+dates:
+  - "2026-10-22"
 location: "Ruskin Elementary School & Sierramont Middle School"
 images:
   - src: "/images/events/mid-autumn-wrap-2026/photo-1.png"

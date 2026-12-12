@@ -2,101 +2,122 @@
 import { formatDate, formatTime } from "../utils/dateTime";
 
 interface Image {
-	src: string;
-	alt: string;
+    src: string;
+    alt: string;
 }
 
 interface Props {
 	title: string;
-	date: string;
-	time?: string;
-	location?: string;
-	images?: Image[];
+    date: string[];
+    time?: string;
+    location?: string;
+    poster?: Image;
+    images?: Image[];
 }
 
-const { title, date, time, location, images = [] } = Astro.props;
+const {
+    title,
+    dates,
+    time,
+    location,
+    poster,
+    images = [],
+} = Astro.props;
 
-const formattedDate = formatDate(date);
+const formattedDates = dates
+    .map((date) => formatDate(date))
+    .join(" & ");
 const formattedTime = time ? formatTime(time) : null;
 
-const carouselId = `event-carousel-${date}-${title}`
-	.toLowerCase()
-	.replace(/[^a-z0-9]+/g, "-")
-	.replace(/^-|-$/g, "");
+const carouselId = `event-carousel-${dates.join("-")}-${title}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 ---
 
-<article class="event-card">
-	{
-		images.length === 1 && (
-			<img
-				src={images[0].src}
-				alt={images[0].alt}
-				class="event-card-image"
-			/>
-		)
-	}
+<article
+    class:list={[
+        "event-card",
+        { "event-card--with-poster": poster },
+    ]}
+>
+    {
+        poster ? (
+            <img
+                src={poster.src}
+                alt={poster.alt}
+                class="event-card-poster"
+            />
+        ) : images.length === 1 ? (
+            <img
+                src={images[0].src}
+                alt={images[0].alt}
+                class="event-card-image"
+            />
+        ) : images.length > 1 ? (
+            <div id={carouselId} class="carousel slide">
+                <div class="carousel-inner">
+                    {images.map((image, index) => (
+                        <div
+                            class:list={[
+                                "carousel-item",
+                                { active: index === 0 },
+                            ]}
+                        >
+                            <img
+                                src={image.src}
+                                alt={image.alt}
+                                class="d-block w-100 event-card-image"
+                            />
+                        </div>
+                    ))}
+                </div>
 
-	{
-		images.length > 1 && (
-			<div id={carouselId} class="carousel slide">
-				<div class="carousel-inner">
-					{images.map((image, index) => (
-						<div
-							class:list={[
-								"carousel-item",
-								{ active: index === 0 },
-							]}
-						>
-							<img
-								src={image.src}
-								alt={image.alt}
-								class="d-block w-100 event-card-image"
-							/>
-						</div>
-					))}
-				</div>
+                <button
+                    class="carousel-control-prev"
+                    type="button"
+                    data-bs-target={`#${carouselId}`}
+                    data-bs-slide="prev"
+                    aria-label="Previous image"
+                >
+                    <span
+                        class="carousel-control-prev-icon"
+                        aria-hidden="true"
+                    ></span>
+                </button>
 
-				<button
-					class="carousel-control-prev"
-					type="button"
-					data-bs-target={`#${carouselId}`}
-					data-bs-slide="prev"
-				>
-					<span
-						class="carousel-control-prev-icon"
-						aria-hidden="true"
-					></span>
-					<span class="visually-hidden">Previous</span>
-				</button>
+                <button
+                    class="carousel-control-next"
+                    type="button"
+                    data-bs-target={`#${carouselId}`}
+                    data-bs-slide="next"
+                    aria-label="Next image"
+                >
+                    <span
+                        class="carousel-control-next-icon"
+                        aria-hidden="true"
+                    ></span>
+                </button>
+            </div>
+        ) : null
+    }
 
-				<button
-					class="carousel-control-next"
-					type="button"
-					data-bs-target={`#${carouselId}`}
-					data-bs-slide="next"
-				>
-					<span
-						class="carousel-control-next-icon"
-						aria-hidden="true"
-					></span>
-					<span class="visually-hidden">Next</span>
-				</button>
-			</div>
-		)
-	}
-	<div class="event-card-content">
-		<p class="event-card-date">
-			<time datetime={time ? `${date}T${time}` : date}>
-				{formattedDate}{formattedTime && ` · ${formattedTime}`}
-			</time>
+    <div class="event-card-content">
+        <p class="event-card-date">
+		    <time datetime={dates[0]}>
+		        {formattedDates}
+		        {formattedTime && ` · ${formattedTime}`}
+		    </time>
 		</p>
 
-		<h2>{title}</h2>
+        <h2>{title}</h2>
 
-		{location && <p class="event-card-location">{location}</p>}
+        {location && (
+            <p class="event-card-location">{location}</p>
+        )}
 
-		<div class="event-card-description">
-			<slot />
-		</div>
-	</div>
+        <div class="event-card-description">
+            <slot />
+        </div>
+    </div>
 </article>

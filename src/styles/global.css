@@ -411,6 +411,40 @@ h6 {
 	padding: 1.5rem;
 }
 
+/* Upcoming event poster layout */
+.event-card:has(.event-card-poster) {
+    display: grid;
+    grid-template-columns: 60% 1fr;
+    align-items: center;
+}
+
+.event-card-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background-color: var(--color-background);
+}
+
+.event-card:has(.event-card-poster) .event-card-content {
+    padding: 1.25rem;
+}
+
+/* Upcoming event cards: Mobile */
+@media (max-width: 575.98px) {
+    .event-card:has(.event-card-poster) {
+        grid-template-columns: 50% 1fr;
+    }
+
+    .event-card:has(.event-card-poster) .event-card-content {
+        padding: 0.875rem;
+    }
+
+    .event-card:has(.event-card-poster) .event-card-content h2 {
+        font-size: 1.1rem;
+    }
+}
+
 .event-card-date {
 	margin-bottom: 0.5rem;
 	color: var(--color-primary);
@@ -873,6 +907,16 @@ h6 {
     font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.4;
+}
+
+.announcement-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.announcement-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .announcement-message {

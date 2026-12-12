@@ -1,6 +1,7 @@
 ---
 title: "Mid-Autumn Lantern Decorating Contest"
-date: "2026-10-06"
+dates:
+  - "2026-10-06"
 location: "Ruskin Elementary School & Sierramont Middle School"
 images:
   - src: "/images/events/mid-autumn-lantern-contest-2026/photo-1.png"

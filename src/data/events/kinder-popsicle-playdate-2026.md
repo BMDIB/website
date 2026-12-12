@@ -1,6 +1,7 @@
 ---
 title: "🍦 Kinder Popsicle Playdate 🍦"
-date: "2026-08-08"
+dates:
+  - "2026-08-08"
 location: "Ruskin Elementary School"
 images:
   - src: "/images/events/kinder-popsicle-playdate-2026/2026-08-08-ice-cream-social-1.jpg"
